@@ -1,0 +1,63 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run: GUI — Stock Trend Analyzer",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Run: stock_analyzer (AAPL)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "stock_analyzer",
+            "args": ["AAPL", "--period", "6mo"],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Run: stock_analyzer (custom args)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "stock_analyzer",
+            "args": ["${input:tickers}", "--period", "${input:period}"],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Run: stock_analyzer (AAPL --plot)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "stock_analyzer",
+            "args": ["AAPL", "--period", "1y", "--plot"],
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        }
+    ],
+    "inputs": [
+        {
+            "id": "tickers",
+            "type": "promptString",
+            "description": "Ticker symbol(s) (space-separated)",
+            "default": "AAPL"
+        },
+        {
+            "id": "period",
+            "type": "pickString",
+            "description": "Look-back period",
+            "options": ["1mo", "3mo", "6mo", "1y", "2y", "5y"],
+            "default": "1y"
+        }
+    ]
+}
